@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Products - SAWSIRI STORES</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    body {
+      background: #f4f4f9;
+      color: #333;
+      padding: 20px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .filters {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .filters input,
+    .filters select {
+      padding: 10px;
+      margin: 5px;
+      width: 100%;
+      max-width: 250px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      transition: all 0.3s ease;
+    }
+    .filters input:focus,
+    .filters select:focus {
+      border-color: #2b7a78;
+      outline: none;
+      box-shadow: 0 0 5px rgba(43, 122, 120, 0.5);
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+    .product-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #2b7a78 0%, #3aafa9 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 1;
+    }
+    .product-card:hover::after {
+      opacity: 0.05;
+    }
+    .product-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .product-content {
+      padding: 15px;
+      position: relative;
+      z-index: 2;
+    }
+    .product-content h3 {
+      font-size: 1.2rem;
+      margin-bottom: 5px;
+    }
+    .product-content p {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      color: #555;
+    }
+    .rating {
+      color: gold;
+      margin-bottom: 10px;
+    }
+    .product-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .product-buttons button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: #2b7a78;
+      color: #fff;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+    .product-buttons button:hover {
+      background-color: #205c59;
+      transform: scale(1.05);
+    }
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+    .modal-content {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      animation: popIn 0.3s ease-out;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-content button {
+      margin-top: 20px;
+      background: #2b7a78;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .modal-content button:hover {
+      background: #205c59;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>All Products</h1>
+  </div>
+
+  <div class="filters">
+    <input type="text" id="searchInput" placeholder="Search products...">
+    <select id="categorySelect">
+      <option value="all">All Categories</option>
+      <option value="tools">Tools</option>
+      <option value="hardware">Hardware</option>
+      <option value="electrical">Electrical</option>
+    </select>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+    <div class="product-card" data-name="Hammer" data-category="tools">
+      <img src="https://via.placeholder.com/300x200?text=Hammer" alt="Hammer">
+      <div class="product-content">
+        <h3>Hammer</h3>
+        <p>Durable steel hammer for construction.</p>
+        <div class="rating">⭐⭐⭐⭐☆</div>
+        <div class="product-buttons">
+          <button onclick="openModal('Hammer')">Buy Now</button>
+          <button onclick="openModal('Hammer')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" data-name="Screwdriver" data-category="tools">
+      <img src="https://via.placeholder.com/300x200?text=Screwdriver" alt="Screwdriver">
+      <div class="product-content">
+        <h3>Screwdriver</h3>
+        <p>High precision screwdriver set.</p>
+        <div class="rating">⭐⭐⭐⭐⭐</div>
+        <div class="product-buttons">
+          <button onclick="openModal('Screwdriver')">Buy Now</button>
+          <button onclick="openModal('Screwdriver')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="popupModal">
+    <div class="modal-content">
+      <h2 id="modalText">Coming soon...</h2>
+      <button onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const categorySelect = document.getElementById("categorySelect");
+    const products = document.querySelectorAll(".product-card");
+
+    searchInput.addEventListener("input", filterProducts);
+    categorySelect.addEventListener("change", filterProducts);
+
+    function filterProducts() {
+      const searchTerm = searchInput.value.toLowerCase();
+      const category = categorySelect.value;
+
+      products.forEach(product => {
+        const name = product.dataset.name.toLowerCase();
+        const cat = product.dataset.category;
+        const matchesName = name.includes(searchTerm);
+        const matchesCategory = category === "all" || cat === category;
+
+        product.style.display = (matchesName && matchesCategory) ? "block" : "none";
+      });
+    }
+
+    function openModal(productName) {
+      document.getElementById("modalText").textContent = `${productName} feature coming soon!`;
+      document.getElementById("popupModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("popupModal").style.display = "none";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f0f2f5; /* Light gray background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+/* Apply Montserrat to the main heading */
+.sawsiri-heading {
+    font-family: 'Montserrat', sans-serif;
+}
+/* Custom styling for star ratings */
+.star-rating input[type="radio"] {
+    display: none;
+}
+.star-rating label {
+    font-size: 2rem; /* Larger stars */
+    color: #cbd5e1; /* Gray for unselected stars */
+    cursor: pointer;
+    transition: color 0.2s ease-in-out;
+}
+.star-rating input[type="radio"]:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: #fbbf24; /* Amber for selected/hovered stars */
+}
+/* Reverse order for star selection to work correctly with ~ selector */
+.star-rating label:hover {
+    transform: scale(1.1); /* Slight pop effect on hover */
+}
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse; /* Display stars right to left for easier selection logic */
+    justify-content: flex-end; /* Align to the right */
+}
+.star-rating label {
+    padding: 0 5px;
+}
+/* Hide scrollbar for textarea on some browsers */
+textarea {
+    scrollbar-width: none; /* Firefox */
+}
+textarea::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}

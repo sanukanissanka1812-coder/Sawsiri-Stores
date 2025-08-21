@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SAWSIRI STORES</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <!-- WOW.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+
+    <script>
+        new WOW().init();
+    </script>
+    <!-- Include Vanilla Tilt JS (in <head> or bottom) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.3/vanilla-tilt.min.js"></script>
+
+</head>
+<body>
+
+    <!-- 🌐 NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">SAWSIRI STORES</div>
+        <!-- Hamburger menu icon for mobile -->
+        <div class="hamburger-menu" id="hamburgerMenu" aria-label="Toggle navigation menu">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#">Home</a></li>
+            <li><a href="#about-us">About Us</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#costumer-reviews">Customer Reviews</a></li>
+            <li><a href="#">Feedback</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="login.html" class="btn-start">Get Started</a>
+            <button id="darkToggle" class="toggle-btn" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">🌙</button>
+        </div>
+    </nav>
+
+    <!-- 🔍 SEARCH + CATEGORY + CHECKOUT -->
+    <section class="search-bar-strip">
+        <div class="search-wrapper">
+            <select class="category-select">
+                <option value="all">All</option>
+                <option value="tools">Tools</option>
+                <option value="paint">Paint</option>
+                <option value="cables">Cables</option>
+                <option value="tanks">Tanks</option>
+            </select>
+            <div class="search-box">
+                <input type="text" placeholder="Search for products..." id="searchInput" />
+                <button id="searchBtn">Search</button>
+            </div>
+            <div class="checkout-tab">
+                <a href="javascript:void(0)" id="checkoutLink" class="checkout-link">
+                    <i class="fas fa-shopping-cart"></i> Checkout
+                </a>
+            </div>
+
+            <div class="checkout-dropdown" id="checkoutDropdown" aria-label="Shopping Cart">
+                <div class="checkout-header">
+                    <h3>Your Cart</h3>
+                    <button id="closeCheckout" aria-label="Close Cart">&times;</button>
+                </div>
+                <div class="checkout-content" id="checkoutContent"></div>
+                <div class="checkout-footer" id="checkoutFooter" style="display:none;">
+                    <strong>Total: </strong> $<span id="checkoutTotal">0.00</span>
+                </div>
+                <div class="checkout-empty" id="checkoutEmpty">You have no products in your cart.</div>
+                <button class="btn-checkout" id="btnCheckout" style="display:none;">Proceed to Payment</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🎯 HERO SECTION -->
+    <section class="hero-section" id="home">
+        <div class="hero-content">
+            <h1>Welcome to SAWSIRI STORES</h1>
+            <p>Your one-stop destination for top-quality tools, hardware, and more.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn-hero">Buy Products</a>
+                <a href="login.html" class="btn-hero">Get Started</a>
+            </div>
+        </div>
+    </section>
+    <section id="about-us" class="about-section">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <p class="section-subtitle">At Sawsiri Stores, we’re more than just a
+                hardware store — we’re a trusted partner in building Sri Lanka’s future.
+                Founded with a passion for quality and a dedication to service, we provide
+                a wide range of reliable tools, building materials, and essentials for every project, big or small.<br></p>
+
+            <div class="cards-wrapper">
+                <div class="about-card">
+                    <div class="card-icon">🚀</div>
+                    <h3>Our Mission</h3>
+                    <p>To empower businesses with cutting-edge design and seamless user experiences.</p>
+                </div>
+
+                <div class="about-card">
+                    <div class="card-icon">⚙️</div>
+                    <h3>What We Do</h3>
+                    <p>We craft sleek websites and apps that combine aesthetics with top-notch performance.</p>
+                </div>
+
+                <div class="about-card">
+                    <div class="card-icon">🤝</div>
+                    <h3>Our Values</h3>
+                    <p>Integrity, innovation, and delivering beyond expectations — that’s how we roll.</p>
+                </div>
+
+                <div class="about-card">
+                    <div class="card-icon">🔥</div>
+                    <h3>Hustler Energy</h3>
+                    <p>Driven by passion and precision, we bring bold ideas to life with relentless energy and purpose.</p>
+                </div>
+
+                <div class="about-card">
+                    <div class="card-icon">🛠️</div>
+                    <h3>Putting In Work</h3>
+                    <p>We believe in consistent action, grinding behind the scenes to deliver results that speak louder than words.</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">🎯 </div>
+                    <h3>Target Focus</h3>
+                    <p>Guided by clarity and precision, we aim for impact with every move — staying locked in on what matters most.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="recent-products-section" id="products">
+        <div class="gradient-overlay">
+            <div class="section-divider"></div>
+            <h2>Recent Products</h2>
+            <div class="products-grid">
+
+                <div class="product-card">
+                    <img src="./Products imgs/Power drill.jfif" alt="Power Drill" class="product-photo" />
+                    <h3 class="product-name">Power Drill</h3>
+                    <p class="product-description">High-torque drill for heavy-duty tasks.</p>
+                    <div class="product-rating">★★★★★</div>
+                    <div class="product-price">$89.99</div>
+                    <div class="product-buttons">
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="./Products imgs/Titanium Hammer.jfif" alt="Hammer" class="product-photo" />
+                    <h3 class="product-name">Titanium Hammer</h3>
+                    <p class="product-description">Shock-absorbing, ultra-durable build.</p>
+                    <div class="product-rating">★★★★☆</div>
+                    <div class="product-price">$25.50</div>
+                    <div class="product-buttons">
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="./Products imgs/Wrench Set.jfif" alt="Wrench Set" class="product-photo" />
+                    <h3 class="product-name">Wrench Set</h3>
+                    <p class="product-description">8-piece chrome vanadium steel set.</p>
+                    <div class="product-rating">★★★★★</div>
+                    <div class="product-price">$39.99</div>
+                    <div class="product-buttons">
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="./Products imgs/Cordless Screwdriver.jfif" alt="Cordless Screwdriver" class="product-photo" />
+                    <h3 class="product-name">Cordless Screwdriver</h3>
+                    <p class="product-description">USB-rechargeable with LED lighting.</p>
+                    <div class="product-rating">★★★★☆</div>
+                    <div class="product-price">$29.90</div>
+                    <div class="product-buttons">
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="./Products imgs/Paint Roller.jfif" alt="Paint Roller" class="product-photo" />
+                    <h3 class="product-name">Paint Roller</h3>
+                    <p class="product-description">Smooth coat for wall painting.</p>
+                    <div class="product-rating">★★★☆☆</div>
+                    <div class="product-price">$9.75</div>
+                    <div class="product-buttons">
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="./Products imgs/Measuring Tape.jfif" alt="Measuring Tape" class="product-photo" />
+                    <h3 class="product-name">Measuring Tape</h3>
+                    <p class="product-description">Steel tape, 5 meters with lock system.</p>
+                    <div class="product-rating">★★★★☆</div>
+                    <div class="product-price">$6.99</div>
+                    <div class="product-buttons">
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="./Products imgs/Portable Toolbox.jfif" alt="Toolbox" class="product-photo" />
+                    <h3 class="product-name">Portable Toolbox</h3>
+                    <p class="product-description">Hard-shell case with multiple slots.</p>
+                    <div class="product-rating">★★★★★</div>
+                    <div class="product-price">$49.00</div>
+                    <div class="product-buttons">
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="./Products imgs/Chisel Set.jfif" alt="Chisel Set" class="product-photo" />
+                    <h3 class="product-name">Chisel Set</h3>
+                    <p class="product-description">Wood carving tools, 6 different heads.</p>
+                    <div class="product-rating">★★★★☆</div>
+                    <div class="product-price">$21.45</div>
+                    <div class="product-buttons">
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="./Products imgs/Glue Gun.jfif" alt="Glue Gun" class="product-photo" />
+                    <h3 class="product-name">Glue Gun</h3>
+                    <p class="product-description">Fast heating, includes 10 glue sticks.</p>
+                    <div class="product-rating">★★★★☆</div>
+                    <div class="product-price">$14.30</div>
+                    <div class="product-buttons">
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="./Products imgs/6ft Ladder.jfif" alt="Ladder" class="product-photo" />
+                    <h3 class="product-name">6ft Ladder</h3>
+                    <p class="product-description">Aluminum, foldable, anti-slip feet.</p>
+                    <div class="product-rating">★★★★★</div>
+                    <div class="product-price">$79.99</div>
+                    <div class="product-buttons">
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="why-choose-us" class="why-choose-us-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose SAWSIRI STORES?</h2>
+            <p class="section-subtitle">Experience the difference with our commitment to quality, service, and value.</p>
+
+            <div class="features-grid">
+                <div class="feature-card animate__animated wow animate__fadeInUp" data-wow-delay="0.1s">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-award"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                    </div>
+                    <h3>Top-Quality Products</h3>
+                    <p>We source only the best tools and hardware, ensuring durability and performance for every project.</p>
+                </div>
+
+                <div class="feature-card animate__animated wow animate__fadeInUp" data-wow-delay="0.3s">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-truck"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                    </div>
+                    <h3>Fast & Reliable Delivery</h3>
+                    <p>Get your essentials delivered quickly and safely to your doorstep, so you can start building sooner.</p>
+                </div>
+
+                <div class="feature-card animate__animated wow animate__fadeInUp" data-wow-delay="0.7s">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shield"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h3>Secure Shopping</h3>
+                    <p>Shop with confidence knowing your data and transactions are protected with the latest security measures.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="tool-banner">
+        <div class="banner-overlay">
+            <div class="banner-content">
+                <h2>Professional Tools</h2>
+                <p>Explore our wide range of high-quality tools designed for professionals and DIY enthusiasts alike.</p>
+                <a href="Shop now.html" class="btn-shop-now">SHOP NOW</a>
+            </div>
+        </div>
+    </section>
+    <section class="shop-by-category">
+        <h2 class="section-title">SHOP BY CATEGORY</h2>
+        <div class="divider-bar"></div>
+        <div class="categories-grid">
+            <a href="Building & Hardware.html" class="category-item category-building-hardware">
+                <div class="category-overlay">
+                    <h3>BUILDING & HARDWARE</h3>
+                </div>
+            </a>
+            <a href="category-garden.html" class="category-item category-garden">
+                <div class="category-overlay">
+                    <h3>GARDEN</h3>
+                </div>
+            </a>
+            <a href="category-indoor-living.html" class="category-item category-indoor-living">
+                <div class="category-overlay">
+                    <h3>INDOOR LIVING</h3>
+                </div>
+            </a>
+            <a href="category-machinery.html" class="category-item category-machinery">
+                <div class="category-overlay">
+                    <h3>MACHINERY</h3>
+                </div>
+            </a>
+            <a href="category-paint.html" class="category-item category-paint">
+                <div class="category-overlay">
+                    <h3>PAINT & SUPPLIES</h3>
+                </div>
+            </a>
+            <a href="category-tools.html" class="category-item category-tools">
+                <div class="category-overlay">
+                    <h3>TOOLS & ACCESSORIES</h3>
+                </div>
+            </a>
+        </div>
+    </section>
+    <section class="review-section" id="costumer-reviews">
+        <h2>Customer Reviews</h2>
+        <div class="review-grid">
+
+            <div class="review-card">
+                <img src="https://i.pravatar.cc/100?img=10" alt="Emily Johnson">
+                <h3>Emily Johnson</h3>
+                <p class="title">Interior Designer</p>
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="review-text">Absolutely top-notch! The quality of the hardware is unmatched and delivery was right on time.</p>
+            </div>
+
+            <div class="review-card">
+                <img src="https://i.pravatar.cc/100?img=15" alt="Michael Lee">
+                <h3>Michael Lee</h3>
+                <p class="title">Civil Engineer</p>
+                <div class="stars">⭐⭐⭐⭐</div>
+                <p class="review-text">Clean UI, fast checkout, and professional support. Slight delays in restocking, though.</p>
+            </div>
+
+            <div class="review-card">
+                <img src="https://i.pravatar.cc/100?img=22" alt="Samantha Diaz">
+                <h3>Samantha Diaz</h3>
+                <p class="title">DIY Enthusiast</p>
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="review-text">Perfect tools for my home project. Everything was easy to find and beautifully packaged!</p>
+            </div>
+
+            <div class="review-card">
+                <img src="https://i.pravatar.cc/100?img=33" alt="James Bennett">
+                <h3>James Bennett</h3>
+                <p class="title">Contractor</p>
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="review-text">Sawsiri delivers every time. Solid quality, fair pricing, and great product range. Highly recommend.</p>
+            </div>
+
+        </div>
+    </section>
+<section class="reviews-section">
+  <div class="reviews-container">
+    <h1>Customer Reviews</h1>
+
+    <!-- Review Form -->
+    <div class="review-form">
+      <h2>Leave a Review</h2>
+      <form id="reviewForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <textarea id="review" placeholder="Write your review..." required></textarea>
+        <div class="stars">
+          <span data-value="1">★</span>
+          <span data-value="2">★</span>
+          <span data-value="3">★</span>
+          <span data-value="4">★</span>
+          <span data-value="5">★</span>
+        </div>
+        <input type="hidden" id="rating" required>
+        <button type="submit">Submit Review</button>
+      </form>
+    </div>
+
+    <!-- Review Display -->
+    <div class="reviews-list" id="reviewsList">
+      <!-- Example Review -->
+      <div class="review-card">
+        <h3>Alex Johnson</h3>
+        <div class="stars-display">★★★★☆</div>
+        <p>Amazing service! Super fast delivery and great quality products.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Footer Section -->
+<footer class="footer-section">
+  <div class="footer-container">
+    
+    <!-- Column 1: Logo + About -->
+    <div class="footer-col">
+      <h2 class="footer-logo">SAWSIRI STORES</h2>
+      <p>Your one-stop shop for tools, building materials, and hardware essentials.</p>
+    </div>
+    
+    <!-- Column 2: Quick Links -->
+    <div class="footer-col">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">All Products</a></li>
+        <li><a href="#">Categories</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    
+    <!-- Column 3: Contact -->
+    <div class="footer-col">
+      <h3>Contact Us</h3>
+      <p>📍 Main Street, Colombo, Sri Lanka</p>
+      <p>📞 +94 77 123 4567</p>
+      <p>✉️ support@sawsiristores.com</p>
+    </div>
+    
+    <!-- Column 4: Socials -->
+    <div class="footer-col">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#">🌐</a>
+        <a href="#">📘</a>
+        <a href="#">📷</a>
+        <a href="#">▶️</a>
+      </div>
+    </div>
+    
+  </div>
+  
+  <div class="footer-bottom">
+    <p>© 2025 SAWSIRI STORES. All rights reserved.</p>
+  </div>
+</footer>
+
+
+    
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
