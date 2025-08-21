@@ -1,52 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shop All Products</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    body { font-family: 'Inter', sans-serif; background:#fcfcfc; }
-    .star-rating svg { width:16px;height:16px;fill:#facc15;stroke:#facc15;margin:0 1px; }
-    .star-rating svg.empty{fill:#d1d5db;stroke:#d1d5db;}
-    .dropdown-content{display:none;position:absolute;background:#fff;min-width:160px;
-        border:1px solid #e5e7eb;border-radius:0.5rem;z-index:20;}
-    .dropdown-content a{display:block;padding:10px 14px;color:#333;}
-    .dropdown:hover .dropdown-content{display:block;}
-    .product-card-style-2{border:2px solid #d1d5db;}
-    .product-card-style-3{background:#f5f5f5;}
-    .shop-now-header{background:#1a1a1a;padding:4rem 1rem;text-align:center;color:white;}
-    .btn-header{background:#4a4a4a;color:white;padding:0.5rem 1rem;border-radius:0.5rem;}
-    .add-to-cart-btn{background:#16a34a;color:white;padding:0.5rem 1rem;border-radius:0.5rem;}
-    .add-to-cart-btn:hover{background:#15803d;}
-    .view-details-btn{border:1px solid #16a34a;color:#16a34a;
-        padding:0.5rem 1rem;border-radius:0.5rem;}
-    .view-details-btn:hover{background:#e0f2f7;color:#15803d;}
-    /* Modal */
-    #detailsModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;
-        background:rgba(0,0,0,0.6);align-items:center;justify-content:center;z-index:50;}
-    #detailsModal .modal-content{background:#fff;padding:2rem;border-radius:1rem;max-width:500px;width:90%;}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop All Products - Local Images</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family:'Inter',sans-serif; background:#fcfcfc; margin:0; padding:0;}
+  .star-rating { display:flex; gap:2px; margin:6px 0; }
+  .star-rating svg { width:16px;height:16px; fill:#facc15; stroke:#facc15; }
+  .star-rating svg.empty{ fill:#d1d5db; stroke:#d1d5db; }
+  .dropdown-content{ display:none; position:absolute; background:#fff; min-width:160px; border:1px solid #e5e7eb; border-radius:0.5rem; z-index:20; }
+  .dropdown-content a{ display:block; padding:10px 14px; color:#333; }
+  .dropdown:hover .dropdown-content{ display:block; }
+  .shop-now-header{ background:#1a1a1a; padding:4rem 1rem; text-align:center; color:white;}
+  .btn-header{ background:#4a4a4a; color:white; padding:0.5rem 1rem; border-radius:0.5rem; cursor:pointer; transition:all 0.2s; }
+  .btn-header:hover{ background:#6a6a6a; }
+  .add-to-cart-btn{ background:#16a34a; color:white; padding:0.5rem 1rem; border-radius:0.5rem; transition:all 0.2s; cursor:pointer; }
+  .add-to-cart-btn:hover{ background:#15803d; }
+  .view-details-btn{ border:1px solid #16a34a; color:#16a34a; padding:0.5rem 1rem; border-radius:0.5rem; transition:all 0.2s; cursor:pointer; }
+  .view-details-btn:hover{ background:#e0f2f7; color:#15803d; }
+  .product-card{ position:relative; transition: transform 0.3s ease, box-shadow 0.3s ease; border-radius:0.75rem; padding:1rem; background:white; }
+  .product-card:hover{ transform:translateY(-5px); box-shadow:0 10px 20px rgba(0,0,0,0.15); }
+  .badge{ position:absolute; top:0.5rem; left:0.5rem; background:red; color:white; font-size:0.75rem; font-weight:bold; padding:0.25rem 0.5rem; border-radius:0.25rem; text-transform:uppercase; }
+  .badge.new{ background:#16a34a; }
+  .product-card img{ width:100%; height:150px; object-fit:cover; border-radius:0.5rem; margin-bottom:0.5rem; }
+  #detailsModal{ display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); align-items:center; justify-content:center; z-index:50; }
+  #detailsModal .modal-content{ background:#fff; padding:2rem; border-radius:1rem; max-width:500px; width:90%; }
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
 
 <header class="shop-now-header">
-  <div class="flex justify-between mb-6">
+  <div class="flex justify-between mb-6 flex-wrap gap-2">
     <button onclick="showCategory('all')" class="btn-header">All Products</button>
     <div class="dropdown">
       <button class="btn-header">Shop Categories</button>
       <div class="dropdown-content">
         <a href="#" onclick="showCategory('Building & Hardware')">Building & Hardware</a>
         <a href="#" onclick="showCategory('Garden')">Garden</a>
-        <a href="#" onclick="showCategory('Indoor Living')">Indoor Living</a>
-        <a href="#" onclick="showCategory('Machinery')">Machinery</a>
         <a href="#" onclick="showCategory('Paint & Supplies')">Paint & Supplies</a>
         <a href="#" onclick="showCategory('Tools & Accessories')">Tools & Accessories</a>
       </div>
     </div>
   </div>
   <h1 class="text-4xl font-bold uppercase">Shop</h1>
-  <p>Discover everything you need!</p>
+  <p>Discover all the goods you need!</p>
 </header>
 
 <section class="bg-white py-6 px-4 shadow-sm">
@@ -60,7 +59,6 @@
   <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
 </main>
 
-<!-- Modal -->
 <div id="detailsModal" class="flex">
   <div class="modal-content">
     <h2 id="modalTitle" class="text-xl font-bold mb-3"></h2>
@@ -71,15 +69,19 @@
 
 <script>
 const productData = [
-  { name:"Heavy Duty Hammer",price:"19.99",stars:4,cat:"Tools & Accessories",desc:"Strong hammer for heavy work"},
-  { name:"Electric Circular Saw",price:"120.00",stars:3,cat:"Machinery",desc:"Cuts wood like butter"},
-  { name:"Paint Brushes Set",price:"20.00",stars:5,cat:"Paint & Supplies",desc:"Smooth finish guaranteed"},
-  { name:"Garden Hose",price:"25.00",stars:5,cat:"Garden",desc:"Flexible and durable"},
-  { name:"Pipe Wrench",price:"32.50",stars:5,cat:"Building & Hardware",desc:"Industrial strength wrench"},
-  { name:"Sofa Cushion",price:"55.00",stars:4,cat:"Indoor Living",desc:"Comfortable and stylish"}
+  { name:"Heavy Duty Hammer",price:"19.99",stars:4,cat:"Tools & Accessories",desc:"Strong hammer for heavy work",badge:"New" },
+  { name:"Adjustable Wrench",price:"15.00",stars:4,cat:"Tools & Accessories",desc:"Adjustable size wrench",badge:"Sale" },
+  { name:"Screwdriver Set",price:"22.00",stars:5,cat:"Tools & Accessories",desc:"Precision screwdriver set",badge:"" },
+  { name:"Measuring Tape",price:"7.50",stars:4,cat:"Tools & Accessories",desc:"Retractable tape measure",badge:"" },
+  { name:"Pipe Wrench",price:"32.50",stars:5,cat:"Building & Hardware",desc:"Industrial strength wrench",badge:"New" },
+  { name:"Bolt Cutters",price:"45.00",stars:4,cat:"Building & Hardware",desc:"Cuts through metal easily",badge:"" },
+  { name:"Garden Hose",price:"25.00",stars:5,cat:"Garden",desc:"Flexible and durable hose",badge:"New" },
+  { name:"Shovel",price:"29.99",stars:4,cat:"Garden",desc:"Sturdy digging shovel",badge:"" },
+  { name:"Paint Brushes Set",price:"20.00",stars:5,cat:"Paint & Supplies",desc:"Smooth finish guaranteed",badge:"New" },
+  { name:"Roller Kit",price:"16.50",stars:4,cat:"Paint & Supplies",desc:"Even paint coverage",badge:"" }
 ];
 
-let cart = [];
+let cart=[];
 
 function renderProducts(list){
   const grid=document.getElementById('productsGrid');
@@ -90,11 +92,12 @@ function renderProducts(list){
       starsHtml+=`<svg viewBox="0 0 24 24" class="${i<p.stars?'':'empty'}"><path d="M12 2l3 6 6 .9-4.5 4.4L18 22l-6-3.7L6 22l1.5-8.7L3 8.9l6-.9z"/></svg>`;
     }
     const card=document.createElement('div');
-    card.className="product-card bg-white rounded-xl shadow hover:shadow-lg overflow-hidden p-4";
+    card.className="product-card";
     card.innerHTML=`
-      <img src="https://placehold.co/400x250?text=${encodeURIComponent(p.name)}" class="w-full h-40 object-cover mb-3">
-      <h3 class="product-title font-semibold text-lg">${p.name}</h3>
-      <div class="star-rating">${starsHtml}</div>
+      ${p.badge?`<div class="badge ${p.badge.toLowerCase()}">${p.badge}</div>`:''}
+      <img src="" alt="Insert local image here">
+      <h3 class="product-title font-semibold text-lg mb-1">${p.name}</h3>
+      <div class="star-rating mb-1">${starsHtml}</div>
       <p class="text-green-700 font-bold mb-2">$${p.price}</p>
       <div class="flex gap-2">
         <button class="add-to-cart-btn flex-1" onclick="addToCart('${p.name}')">Add to Cart</button>
@@ -104,30 +107,18 @@ function renderProducts(list){
   });
 }
 
-function showCategory(cat){
-  if(cat==='all'){renderProducts(productData);}
-  else{renderProducts(productData.filter(p=>p.cat===cat));}
-}
-
-function addToCart(name){
-  cart.push(name);
-  alert(name+" added to cart! (Items: "+cart.length+")");
-}
-
-function openModal(title,desc){
-  document.getElementById('modalTitle').innerText=title;
-  document.getElementById('modalDesc').innerText=desc;
-  document.getElementById('detailsModal').style.display='flex';
-}
-function closeModal(){document.getElementById('detailsModal').style.display='none';}
+function showCategory(cat){ cat==='all'?renderProducts(productData):renderProducts(productData.filter(p=>p.cat===cat)); }
+function addToCart(name){ cart.push(name); alert(name+" added to cart! (Items: "+cart.length+")"); }
+function openModal(title,desc){ document.getElementById('modalTitle').innerText=title; document.getElementById('modalDesc').innerText=desc; document.getElementById('detailsModal').style.display='flex'; }
+function closeModal(){ document.getElementById('detailsModal').style.display='none'; }
 
 document.getElementById('productSearch').addEventListener('input',e=>{
   const term=e.target.value.toLowerCase();
   renderProducts(productData.filter(p=>p.name.toLowerCase().includes(term)));
 });
 
-// init
 renderProducts(productData);
 </script>
+
 </body>
 </html>
